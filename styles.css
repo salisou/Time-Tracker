@@ -1,1 +1,55 @@
 /* Custom styles if needed, but using Tailwind CDN for utility classes */
+
+/* Dark theme styles */
+.dark {
+  background-color: #1f2937;
+  color: #f9fafb;
+}
+
+.dark .bg-white {
+  background-color: #374151;
+}
+
+.dark .text-gray-800 {
+  color: #f9fafb;
+}
+
+.dark .text-gray-600 {
+  color: #d1d5db;
+}
+
+.dark .bg-gray-50 {
+  background-color: #4b5563;
+}
+
+.dark .hover\:bg-gray-100:hover {
+  background-color: #6b7280;
+}
+
+.dark .bg-purple-600 {
+  background-color: #7c3aed;
+}
+
+.dark .text-white {
+  color: #f9fafb;
+}
+
+.dark .border-gray-200 {
+  border-color: #6b7280;
+}
+
+.dark .shadow-lg {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+}
+
+/* Sortable styles */
+.sortable-ghost {
+  opacity: 0.4;
+  background-color: #e5e7eb;
+  border: 2px dashed #8b5cf6;
+}
+
+.dark .sortable-ghost {
+  background-color: #374151;
+  border-color: #a855f7;
+}

@@ -1,0 +1,23 @@
+1. Persistenza dei Dati
+    Aggiungere localStorage per salvare progetti, attività e tempi tra le sessioni
+    Possibilità di esportare/importare dati
+2. Funzionalità Avanzate del Timer
+    Timer multipli simultanei
+    Notifiche desktop quando il timer finisce
+    Suoni personalizzabili
+3. Report e Analisi
+    Grafici per visualizzare i tempi (usando Chart.js)
+    Filtri per data (oggi, settimana, mese)
+    Esportazione in Excel oltre al PDF
+4. Interfaccia Utente
+    Tema scuro/chiaro
+    Drag & drop per riordinare progetti e attività
+    Modal per modificare progetti/attività esistenti
+5. Sincronizzazione Cloud
+    Salvataggio dati su server (Node.js + MongoDB)
+    Sincronizzazione tra dispositivi
+    Backup automatico
+6. Integrazione con Altri Strumenti
+    Esportazione verso Jira/Trello
+    Integrazione con Google Calendar
+    API REST per integrazioni esterne
