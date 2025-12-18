@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Time Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app" class="min-h-screen bg-gradient-to-br from-purple-100 via-pink-50 to-blue-100 p-3 sm:p-6">
+    <div class="max-w-7xl mx-auto">
+      <!-- Header -->
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 sm:mb-8">
+        <div class="flex items-center gap-2 sm:gap-3">
+          <svg class="w-6 h-6 sm:w-8 sm:h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <h1 class="text-2xl sm:text-3xl font-bold text-gray-800">Time Tracker</h1>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 sm:gap-4 w-full sm:w-auto">
+          <button id="generatePdf" class="flex items-center gap-2 px-3 sm:px-4 py-2 bg-white rounded-lg shadow hover:shadow-md transition-shadow text-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+            </svg>
+            <span class="font-medium hidden sm:inline">Genera PDF</span>
+            <span class="font-medium sm:hidden">PDF</span>
+          </button>
+          <div class="flex items-center gap-2 px-3 sm:px-4 py-2 bg-white rounded-lg shadow flex-1 sm:flex-none">
+            <svg class="w-4 h-4 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+            </svg>
+            <span id="currentDate" class="text-xs sm:text-sm font-medium truncate"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Main Timer Section -->
+        <div class="lg:col-span-2 space-y-6">
+          <!-- Current Activity -->
+          <div class="bg-white rounded-2xl shadow-lg p-4 sm:p-8">
+            <div class="text-center mb-4 sm:mb-6">
+              <p class="text-xs sm:text-sm text-gray-500 uppercase tracking-wide mb-3 sm:mb-4">Attività Corrente</p>
+              <div class="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 mb-3 sm:mb-4">
+                <span id="currentProject" class="text-sm sm:text-base text-gray-600 font-medium text-center">Seleziona un progetto</span>
+                <span id="separator" class="text-gray-400 hidden sm:inline" style="display: none;">›</span>
+                <span id="currentTask" class="text-sm sm:text-base text-purple-600 font-medium text-center"></span>
+              </div>
+              <div id="timerDisplay" class="text-5xl sm:text-7xl font-bold text-purple-600 mb-6 sm:mb-8">00:00</div>
+              <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
+                <button id="pauseBtn" class="flex items-center justify-center gap-2 px-6 sm:px-8 py-3 bg-orange-500 hover:bg-orange-600 text-white rounded-lg font-medium transition-colors shadow-md w-full sm:w-auto">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                  </svg>
+                  Pausa
+                </button>
+                <button id="stopBtn" class="flex items-center justify-center gap-2 px-6 sm:px-8 py-3 bg-pink-500 hover:bg-pink-600 text-white rounded-lg font-medium transition-colors shadow-md w-full sm:w-auto">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                  </svg>
+                  Ferma Timer
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Manage Projects & Tasks -->
+          <div class="bg-white rounded-2xl shadow-lg p-4 sm:p-8">
+            <h2 class="text-lg sm:text-xl font-bold text-gray-800 mb-4 sm:mb-6 flex items-center gap-2">
+              <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              Gestisci Progetti e Attività
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+              <!-- Projects -->
+              <div>
+                <div class="mb-4">
+                  <label class="block text-xs sm:text-sm font-medium text-gray-700 mb-2">Aggiungi Progetto</label>
+                  <div class="flex gap-2">
+                    <input id="newProjectInput" type="text" placeholder="Nome progetto" class="flex-1 px-3 sm:px-4 py-2 text-sm sm:text-base border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                    <button id="addProjectBtn" class="px-3 sm:px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg transition-colors">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="space-y-2">
+                  <p class="text-xs sm:text-sm font-medium text-gray-700 mb-2">PROGETTI</p>
+                  <div class="text-xs text-purple-600 bg-purple-50 p-2 rounded mb-2">
+                    Passaggio 1: Clicca su un progetto
+                  </div>
+                  <div id="projectsList"></div>
+                </div>
+              </div>
+
+              <!-- Tasks -->
+              <div>
+                <div class="mb-4">
+                  <label class="block text-xs sm:text-sm font-medium text-gray-700 mb-2">Aggiungi Attività</label>
+                  <div class="flex gap-2">
+                    <input id="newTaskInput" type="text" placeholder="Nome attività" class="flex-1 px-3 sm:px-4 py-2 text-sm sm:text-base border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                    <button id="addTaskBtn" class="px-3 sm:px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg transition-colors">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="space-y-2">
+                  <p class="text-xs sm:text-sm font-medium text-gray-700 mb-2">ATTIVITÀ</p>
+                  <div class="text-xs text-purple-600 bg-purple-50 p-2 rounded mb-2">
+                    Passaggio 2: Clicca su un'attività per iniziare
+                  </div>
+                  <div id="tasksList"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Today's Totals Sidebar -->
+        <div class="space-y-4 sm:space-y-6">
+          <div class="bg-gradient-to-br from-teal-500 to-teal-600 rounded-2xl shadow-lg p-4 sm:p-6 text-white">
+            <h2 class="text-lg sm:text-xl font-bold mb-4 sm:mb-6">Totali di Oggi</h2>
+
+            <!-- By Project -->
+            <div class="mb-4 sm:mb-6">
+              <h3 class="text-xs sm:text-sm font-semibold mb-2 sm:mb-3 opacity-90">Per Progetto</h3>
+              <div id="projectTotals"></div>
+            </div>
+
+            <!-- By Task -->
+            <div class="mb-4 sm:mb-6">
+              <h3 class="text-xs sm:text-sm font-semibold mb-2 sm:mb-3 opacity-90">Per Attività</h3>
+              <div id="taskTotals"></div>
+            </div>
+
+            <!-- By Task per Project -->
+            <div>
+              <h3 class="text-xs sm:text-sm font-semibold mb-2 sm:mb-3 opacity-90">Per Attività per Progetto</h3>
+              <div id="projectTaskTotals"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
